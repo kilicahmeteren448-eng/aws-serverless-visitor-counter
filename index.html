@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="tr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bulutta bir sayaç · Ahmet Eren Kılıç</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#0b1016;--line:#2b3540;--muted:#abb8c6;--gold:#ffb35b;--mint:#76e7ce}
+body{margin:0;background:var(--bg);color:#f3f5f8;font:16px/1.6 system-ui,sans-serif}
+main,header,footer{width:min(1120px,90%);margin:auto}
+header,footer,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+header,footer{padding:24px 0;font-size:14px}
+header,section{border-bottom:1px solid var(--line)}
+a{color:inherit;text-decoration:none}
+a:hover,small,b{color:var(--gold)}
+small,.tag,.num{font:600 12px/1.6 Consolas,monospace;letter-spacing:1.4px}
+.brand{font-weight:700}.brand b{font-size:18px;margin-right:10px}
+.hero{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;padding:55px 0;gap:4%}
+h1{font-size:clamp(46px,6vw,84px);line-height:1.03;letter-spacing:-.065em;margin:22px 0}
+p,nav,footer{color:var(--muted)}
+p{max-width:56ch}
+.cta{display:inline-block;margin-top:14px;background:var(--gold);color:#19130d;padding:12px 20px;border-radius:9px;font-weight:700}
+.cta:hover{background:#ffd197;color:#19130d}
+.meter{position:relative;background:radial-gradient(ellipse at 50% 42%,#16313c,transparent 69%),radial-gradient(#293544 1px,transparent 1px) 0 0/19px 19px,#0e151e;border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.meter svg{display:block;width:100%;height:auto}
+.tag{position:absolute;top:17px;left:20px;color:var(--mint)}
+.readout{background:#101923;border-top:1px solid var(--line);padding:18px 24px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.readout span{font-size:14px;color:var(--muted)}
+output{color:var(--mint);font:700 25px Consolas,monospace}
+#architecture{padding:44px 0}
+h2{letter-spacing:-.04em;font-size:clamp(28px,4vw,42px);margin:5px 0 18px}
+.flow{display:flex;gap:10px;align-items:center;margin:12px 0;flex-wrap:wrap;color:var(--muted)}
+.flow strong{width:110px;font-size:14px}
+button{font:600 15px system-ui;color:inherit;background:#111923;border:1px solid var(--line);border-radius:9px;padding:13px 18px;cursor:pointer}
+button[aria-pressed=true],button:hover{color:var(--mint);border-color:var(--mint);background:#112729}
+article{margin-top:26px;padding:22px;background:#101721;border-left:3px solid var(--gold)}
+article p{margin:6px 0;max-width:78ch}
+@media(max-width:760px){.hero{grid-template-columns:1fr;gap:34px;padding:38px 0}.flow strong{width:100%}button{padding:10px;font-size:13px}.flow{gap:6px;margin:20px 0}header{gap:8px}nav{font-size:13px}.meter{max-width:470px}}
+</style>
+<header><a class="brand" href="#"><b>◈</b>Ahmet Eren Kılıç</a><nav><a href="#architecture">Mimari</a><a href="https://ahmeterenkilic.me/">Portfolyo ↗</a></nav></header>
+<main>
+<section class="hero">
+<div>
+<small>AWS / SERVERLESS &nbsp;·&nbsp; PROJE 01</small>
+<h1>Bulutta<br>bir <b>sayaç.</b></h1>
+<p>Bu sayfayı açtığında AWS’de neler oluyor? Tarayıcıdan DynamoDB’ye uzanan yolu, kendi kurduğum sunucusuz mimari üzerinden takip et.</p>
+<a class="cta" href="#architecture">İsteğin yolunu izle ↓</a>
+</div>
+<div class="meter">
+<span class="tag" id="status">YEREL ÖNİZLEME</span>
+<svg viewBox="0 0 460 326" aria-hidden="true">
+<defs>
+<g id="layer" stroke="currentColor" stroke-linejoin="round">
+<path d="M101 0v15l129 62 129-62V0" fill="#101e29"/>
+<path d="M101 0 230-62 359 0 230 62Z" fill="#142531"/>
+<path d="M101 0 230-62 359 0 230 62Z" fill="currentColor" opacity=".13"/>
+<path d="M120 0 230-53 340 0 230 53Z" fill="none" opacity=".5"/>
+<path d="M230 62v15M315 28l24-12" stroke-width="2"/>
+</g></defs>
+<g fill="none" stroke="#7490a4" stroke-dasharray="4 5"><path d="M101 99V235M359 99V235M230 150V298"/></g>
+<use href="#layer" y="231" color="#ac98ff"/>
+<use href="#layer" y="164" color="#76e7ce"/>
+<use href="#layer" y="97" color="#ffb35b"/>
+<g fill="none" stroke="#ffb35b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M202 112a14 14 0 0 1-1-28 25 25 0 0 1 47 1 14 14 0 1 1 6 27Z"/>
+<path d="M219 101l-6-5 6-5m20 0 6 5-6 5m-8-13-5 16" stroke-width="2.5"/></g>
+<g font-family="monospace" font-size="12" font-weight="bold">
+<text x="31" y="104" fill="#ffb35b">WEB ───</text>
+<text x="371" y="171" fill="#76e7ce">── API</text>
+<text x="31" y="237" fill="#b7a7ff">VERİ ──</text></g>
+</svg>
+<div class="readout"><span>Sayfa görüntüleme sayacı</span><output id="counter">—</output></div>
+</div>
+</section>
+<section id="architecture">
+<small>ETKİLEŞİMLİ MİMARİ</small>
+<h2>Bir sayfa, iki istek</h2>
+<p>Her servisin bu projede ne yaptığını görmek için adına tıkla.</p>
+<div class="flow"><strong>01 · Sayfa</strong>Tarayıcı → <button aria-pressed="true">CloudFront</button> → <button>S3</button></div>
+<div class="flow"><strong>02 · Sayaç</strong>JavaScript → <button>API Gateway</button> → <button>Lambda</button> → <button>DynamoDB</button></div>
+<div class="flow"><strong>Destek</strong><button>IAM</button><button>CloudWatch</button></div>
+<article aria-live="polite"><b id="service">CloudFront</b><p id="detail">CloudFront, sayfanın geçerli bir kopyası önbellekteyse onu gönderir. Gerektiğinde OAC ile imzalanmış bir istekle dosyayı S3’ten alır.</p></article>
+<p>Bu sayaç her başarılı artışı kaydeder. Sayfa yenilemeleri ve doğrudan API testleri de sayıya dahildir.</p>
+</section>
+</main>
+<footer><span>Ahmet Eren Kılıç · 2026</span><span>Stockholm · eu-north-1</span></footer>
+<script>
+// Servis seçimi yalnızca ekrandaki açıklamayı değiştirir.
+const details = {
+  CloudFront: document.querySelector('#detail').textContent,
+  S3: 'HTML, CSS ve JavaScript tek bir index.html dosyasında duruyor. S3 bucket’ı özel, ziyaretçiler dosyayı CloudFront üzerinden alıyor.',
+  'API Gateway': 'Tarayıcı POST /visits isteği gönderir. API Gateway isteği Lambda’ya yönlendirir. İstek hızı sınırlandırılmıştır.',
+  Lambda: 'UpdateVisitorCounter fonksiyonu DynamoDB’ye artırma komutu gönderir ve yeni değeri JSON olarak tarayıcıya döndürür.',
+  DynamoDB: 'VisitorCounter tablosunda portfolio kaydının visitCount alanı tek bir UpdateItem işlemiyle bir artar.',
+  IAM: 'Lambda’nın rolü, sayaç tablosunda UpdateItem işlemi yapmasına ve CloudWatch’a log yazmasına izin verir.',
+  CloudWatch: 'Lambda’nın çalışma süresini, hata mesajlarını ve güncellenen sayaç değerini loglardan takip ediyorum.'
+};
+const buttons = document.querySelectorAll('.flow button');
+for (const button of buttons) {
+  button.onclick = () => {
+    for (const item of buttons) item.setAttribute('aria-pressed', item === button);
+    document.querySelector('#service').textContent = button.textContent;
+    document.querySelector('#detail').textContent = details[button.textContent];
+  };
+}
+
+// Yalnızca canlı sitede sayacı artır.
+async function updateCounter() {
+  if (location.origin !== 'https://dlkgkkvhz0wvs.cloudfront.net') return;
+  const counter = document.querySelector('#counter');
+  const status = document.querySelector('#status');
+  status.textContent = 'SAYAÇ YÜKLENİYOR';
+  try {
+    const response = await fetch('https://iud129ewy7.execute-api.eu-north-1.amazonaws.com/visits', {method:'POST'});
+    if (!response.ok) throw new Error('HTTP ' + response.status);
+    const data = await response.json();
+    if (!Number.isSafeInteger(data.visitCount)) throw new Error('Sayaç değeri geçersiz');
+    counter.textContent = data.visitCount.toLocaleString('tr-TR');
+    status.textContent = '● CANLI';
+  } catch (error) {
+    status.textContent = 'SAYAÇ YÜKLENEMEDİ';
+    console.error(error);
+  }
+}
+updateCounter();
+</script>
+</html>
